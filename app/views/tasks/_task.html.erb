@@ -11,7 +11,11 @@
   }
 %>
 
-<article class="bg-white rounded-2xl p-4 shadow-sm min-w-0">
+<article class="bg-white rounded-2xl p-4 shadow-sm min-w-0 cursor-grab active:cursor-grabbing"
+         draggable="true"
+         data-task-id="<%= task.id %>"
+         data-move-url="<%= move_task_path(task) %>"
+         data-action="dragstart->kanban#dragStart dragend->kanban#dragEnd">
   <div class="flex items-start justify-between gap-2">
     <% if task.category.present? %>
       <span class="inline-block text-xs border border-gray-300 text-gray-500 rounded-full px-2 py-0.5">

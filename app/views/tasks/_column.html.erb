@@ -1,11 +1,15 @@
-<section class="bg-slate-100/70 rounded-2xl p-4">
+<section class="bg-slate-100/70 rounded-2xl p-4 min-h-[14rem] transition"
+         data-status="<%= status %>"
+         data-kanban-target="column"
+         data-action="dragover->kanban#dragOver dragleave->kanban#dragLeave drop->kanban#drop">
   <h2 class="font-semibold mb-4">
     <%= title %> <span class="text-gray-400">(<%= tasks.size %>)</span>
   </h2>
-  <div class="space-y-4">
+
+  <div class="space-y-4" data-list>
     <%= render partial: "task", collection: tasks %>
     <% if tasks.empty? %>
-      <p class="text-sm text-gray-400">Sin tareas</p>
+      <p class="text-sm text-gray-400" data-empty>Suelta una tarea aquí</p>
     <% end %>
   </div>
 </section>

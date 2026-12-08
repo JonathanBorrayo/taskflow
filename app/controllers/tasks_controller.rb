@@ -1,5 +1,5 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[edit update destroy complete]
+  before_action :set_task, only: %i[edit update destroy complete move]
 
   def index
     @tasks       = current_user.tasks.order(due_date: :asc, created_at: :desc)
@@ -41,6 +41,21 @@ class TasksController < ApplicationController
   def complete
     @task.update(status: :completed, progress: 100)
     redirect_to tasks_path, notice: "Tarea completada.", status: :see_other
+  end
+
+  def move
+  status = params[:status].to_s
+  return head :unprocessable_entity unless Task.statuses.key?(status)
+
+  attrs = { status: status }
+  if status == "completed"
+    attrs[:progress] = 100
+  elsif @task.completed?
+    attrs[:progress] = 0 # la sacas de Completadas: reinicia el progreso
+  end
+
+  @task.update!(attrs)
+  head :no_content
   end
 
   private
