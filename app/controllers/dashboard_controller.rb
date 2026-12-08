@@ -12,7 +12,7 @@ class DashboardController < ApplicationController
     @upcoming = tasks.where.not(status: :completed)
                      .order(Arel.sql("due_date ASC NULLS LAST"))
                      .limit(4)
-    @recent   = tasks.order(updated_at: :desc).limit(5)
+    @recent = current_user.activities.recent.limit(5)
 
     created  = tasks.where(created_at: Time.current.all_year).pluck(:created_at).map(&:month).tally
     @monthly = (1..12).map { |m| created.fetch(m, 0) }

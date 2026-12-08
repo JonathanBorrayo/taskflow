@@ -125,14 +125,14 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
-            <% @recent.each do |task| %>
+            <% @recent.each do |activity| %>
               <tr>
                 <td class="px-5 py-3 font-medium whitespace-nowrap"><%= current_user.name.presence || "Tú" %></td>
-                <td class="px-3 py-3"><%= activity_text(task) %></td>
+                <td class="px-3 py-3"><%= activity.description %></td>
                 <td class="px-3 py-3 whitespace-nowrap">
-                  <span class="text-xs rounded-md bg-blue-50 text-blue-700 px-2 py-1"><%= task.category.presence || "Tarea" %></span>
+                  <span class="text-xs rounded-md bg-blue-50 text-blue-700 px-2 py-1"><%= activity.task_category.presence || "Tarea" %></span>
                 </td>
-                <td class="px-3 py-3 text-gray-500 whitespace-nowrap">hace <%= time_ago_in_words(task.updated_at) %></td>
+                <td class="px-3 py-3 text-gray-500 whitespace-nowrap">hace <%= time_ago_in_words(activity.created_at) %></td>
               </tr>
             <% end %>
             <% if @recent.empty? %>

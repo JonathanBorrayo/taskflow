@@ -1,13 +1,4 @@
 module DashboardHelper
-  def activity_text(task)
-    if task.completed?
-      "Completaste «#{task.title}»"
-    elsif task.updated_at - task.created_at < 1
-      "Creaste «#{task.title}»"
-    else
-      "Actualizaste «#{task.title}»"
-    end
-  end
   def calendar_day_class(day, month, tasks)
   base = "relative mx-auto grid place-items-center w-9 h-9 rounded-full text-sm "
   return base + "text-gray-300" if day.month != month.month

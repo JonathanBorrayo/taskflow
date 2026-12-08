@@ -25,3 +25,9 @@ es:
       todo: "Por hacer"
       in_progress: "En progreso"
       completed: "Completada"
+  activities:
+    created: "Creaste «%{title}»"
+    updated: "Actualizaste «%{title}»"
+    completed: "Completaste «%{title}»"
+    moved: "Moviste «%{title}»"
+    deleted: "Eliminaste «%{title}»"
