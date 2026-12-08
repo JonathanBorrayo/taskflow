@@ -1,0 +1,27 @@
+es:
+  activerecord:
+    models:
+      task: "Tarea"
+    attributes:
+      task:
+        title: "Título"
+        description: "Descripción"
+        category: "Categoría"
+        due_date: "Fecha de vencimiento"
+        priority: "Prioridad"
+        status: "Estado"
+        progress: "Progreso"
+      user:
+        name: "Nombre"
+        email: "Correo electrónico"
+        password: "Contraseña"
+        password_confirmation: "Confirmar contraseña"
+  tasks:
+    priorities:
+      low: "Baja"
+      normal: "Normal"
+      high: "Alta"
+    statuses:
+      todo: "Por hacer"
+      in_progress: "En progreso"
+      completed: "Completada"

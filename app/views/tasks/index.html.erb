@@ -1,10 +1,36 @@
+<% filtering = params[:q].present? || params[:priority].present? || params[:category].present? %>
+
 <div class="flex items-center justify-between mb-6">
   <h1 class="text-2xl font-semibold">Todas las tareas</h1>
   <%= link_to "+ Nueva tarea", new_task_path, class: "bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700" %>
 </div>
 
+<%= form_with url: tasks_path, method: :get, class: "flex flex-wrap items-center gap-3 mb-6" do %>
+  <%= hidden_field_tag :category, params[:category] if params[:category].present? %>
+
+  <%= search_field_tag :q, params[:q],
+        placeholder: "Buscar tareas...",
+        class: "flex-1 min-w-[12rem] rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+
+  <%= select_tag :priority,
+      options_for_select([["Todas las prioridades", ""]] + Task.priority_options, params[:priority]),
+      class: "rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm" %>
+
+  <%= submit_tag "Buscar", name: nil, class: "bg-gray-900 text-white text-sm px-4 py-2 rounded-xl cursor-pointer hover:bg-gray-700" %>
+
+  <% if filtering %>
+    <%= link_to "Limpiar", tasks_path, class: "text-sm text-blue-600 hover:underline" %>
+  <% end %>
+<% end %>
+
+<% if params[:category].present? %>
+  <p class="mb-4 text-sm text-gray-500">
+    Categoría: <strong><%= params[:category] %></strong>
+  </p>
+<% end %>
+
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" data-controller="kanban">
-  <%= render "column", title: "Por hacer",    status: "todo",        tasks: @todo %>
-  <%= render "column", title: "En progreso",  status: "in_progress", tasks: @in_progress %>
-  <%= render "column", title: "Completadas",  status: "completed",   tasks: @completed %>
+  <%= render "column", title: "Por hacer",   status: "todo",        tasks: @todo %>
+  <%= render "column", title: "En progreso", status: "in_progress", tasks: @in_progress %>
+  <%= render "column", title: "Completadas", status: "completed",   tasks: @completed %>
 </div>

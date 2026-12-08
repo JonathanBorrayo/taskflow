@@ -2,11 +2,18 @@ class TasksController < ApplicationController
   before_action :set_task, only: %i[edit update destroy complete move]
 
   def index
-    @tasks       = current_user.tasks.order(due_date: :asc, created_at: :desc)
-    @tasks       = @tasks.where(category: params[:category]) if params[:category].present?
-    @todo        = @tasks.todo
-    @in_progress = @tasks.in_progress
-    @completed   = @tasks.completed
+  @tasks = current_user.tasks.order(due_date: :asc, created_at: :desc)
+  @tasks = @tasks.where(category: params[:category]) if params[:category].present?
+  @tasks = @tasks.where(priority: params[:priority]) if Task.priorities.key?(params[:priority])
+
+  if params[:q].present?
+    term = "%#{Task.sanitize_sql_like(params[:q].strip)}%"
+    @tasks = @tasks.where("title ILIKE :term OR description ILIKE :term", term: term)
+  end
+
+  @todo        = @tasks.todo
+  @in_progress = @tasks.in_progress
+  @completed   = @tasks.completed
   end
 
   def new

@@ -4,11 +4,6 @@
     "normal" => "bg-blue-50 text-blue-600",
     "low"    => "bg-green-50 text-green-600"
   }
-  priority_labels = {
-    "high"   => "Alta",
-    "normal" => "Normal",
-    "low"    => "Baja"
-  }
 %>
 
 <article class="bg-white rounded-2xl p-4 shadow-sm min-w-0 cursor-grab active:cursor-grabbing"
@@ -36,15 +31,15 @@
   <% end %>
 
   <div class="mt-3 flex flex-wrap gap-2 text-xs">
-    <% if task.due_date %>
-      <span class="bg-gray-100 rounded-lg px-2 py-1">
-        <%= l(task.due_date, format: "%a, %-d %b") %>
-      </span>
-    <% end %>
-    <span class="rounded-lg px-2 py-1 <%= priority_styles[task.priority] %>">
-      <%= priority_labels[task.priority] %>
+  <% if task.due_date %>
+    <span class="bg-gray-100 rounded-lg px-2 py-1">
+      <%= l(task.due_date, format: "%a, %-d %b") %>
     </span>
-  </div>
+  <% end %>
+  <span class="rounded-lg px-2 py-1 <%= priority_styles[task.priority] %>">
+    <%= task.priority_label %>
+  </span>
+</div>
 
   <div class="mt-3">
     <div class="flex justify-between text-sm">

@@ -26,11 +26,11 @@
     </div>
     <div>
       <%= f.label :priority, "Prioridad", class: "block text-sm font-medium mb-1" %>
-      <%= f.select :priority, Task.priorities.keys.map { |p| [p.capitalize, p] }, {}, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+      <%= f.select :priority, Task.priority_options, {}, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
     </div>
     <div>
       <%= f.label :status, "Estado", class: "block text-sm font-medium mb-1" %>
-      <%= f.select :status, Task.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+      <%= f.select :status, Task.status_options, {}, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
     </div>
   </div>
 

@@ -6,4 +6,28 @@ class Task < ApplicationRecord
 
   validates :title, presence: true
   validates :progress, numericality: { in: 0..100 }, allow_nil: true
+
+  before_save :sync_progress_with_status
+
+  def self.priority_options
+    priorities.keys.map { |key| [I18n.t("tasks.priorities.#{key}"), key] }
+  end
+
+  def self.status_options
+    statuses.keys.map { |key| [I18n.t("tasks.statuses.#{key}"), key] }
+  end
+
+  def priority_label
+    I18n.t("tasks.priorities.#{priority}")
+  end
+
+  def status_label
+    I18n.t("tasks.statuses.#{status}")
+  end
+
+  private
+
+  def sync_progress_with_status
+    self.progress = 100 if completed?
+  end
 end
