@@ -16,5 +16,17 @@ class DashboardController < ApplicationController
 
     created  = tasks.where(created_at: Time.current.all_year).pluck(:created_at).map(&:month).tally
     @monthly = (1..12).map { |m| created.fetch(m, 0) }
+    @month = begin
+      Date.strptime(params[:month].to_s, "%Y-%m")
+    rescue ArgumentError
+      Date.current
+    end.beginning_of_month
+
+    range = @month.beginning_of_week(:sunday)..@month.end_of_month.end_of_week(:sunday)
+    @calendar_days = range.to_a
+
+    @tasks_by_day = tasks.where(due_date: range)
+                        .where.not(status: :completed)
+                        .group_by(&:due_date)
   end
 end

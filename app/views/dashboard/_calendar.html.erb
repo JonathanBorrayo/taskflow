@@ -1,0 +1,33 @@
+<section class="bg-white rounded-2xl border border-gray-100 p-5">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="font-semibold capitalize"><%= l(month, format: "%B %Y") %></h2>
+    <div class="flex items-center gap-1">
+      <%= link_to "‹", root_path(month: month.prev_month.strftime("%Y-%m")),
+            class: "w-8 h-8 grid place-items-center rounded-lg hover:bg-gray-100", aria: { label: "Mes anterior" } %>
+      <%= link_to "›", root_path(month: month.next_month.strftime("%Y-%m")),
+            class: "w-8 h-8 grid place-items-center rounded-lg hover:bg-gray-100", aria: { label: "Mes siguiente" } %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-7 text-center text-xs text-gray-400 mb-2">
+    <% %w[D L M M J V S].each do |d| %><span><%= d %></span><% end %>
+  </div>
+
+  <div class="grid grid-cols-7 gap-y-1 text-center">
+    <% days.each do |day| %>
+      <% day_tasks = tasks_by_day[day] %>
+      <div>
+        <span class="<%= calendar_day_class(day, month, day_tasks) %>"
+              <% if day_tasks.present? %>title="<%= day_tasks.map(&:title).join(', ') %>"<% end %>>
+          <%= day.day %>
+        </span>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-4 text-xs text-gray-500">
+    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Alta</span>
+    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600"></span>Normal</span>
+    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span>Baja</span>
+  </div>
+</section>
