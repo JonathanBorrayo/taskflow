@@ -5,27 +5,42 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
-    <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
   </head>
 
   <body class="<%= user_signed_in? ? 'bg-[#0b1437]' : 'bg-indigo-50' %> text-gray-800">
     <% if user_signed_in? %>
-      <div class="flex min-h-screen">
-        <aside class="hidden md:flex flex-col w-64 shrink-0 sticky top-0 h-screen bg-gradient-to-b from-[#0b1a4a] to-[#050b24] text-slate-300 p-5">
+      <div data-controller="sidebar" data-action="keydown.esc@window->sidebar#close">
+
+        <%# Fondo oscuro detrás del menú %>
+        <div class="hidden fixed inset-0 z-30 bg-black/50"
+             data-sidebar-target="overlay"
+             data-action="click->sidebar#close"></div>
+
+        <aside class="fixed top-0 left-0 z-40 h-screen w-64 flex flex-col
+                      bg-gradient-to-b from-[#0b1a4a] to-[#050b24] text-slate-300 p-5
+                      -translate-x-full transition-transform duration-200"
+               data-sidebar-target="panel">
+
+          <button type="button"
+                  class="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl leading-none cursor-pointer"
+                  data-action="sidebar#close"
+                  aria-label="Cerrar menú">&times;</button>
+
           <h1 class="text-2xl font-bold text-white mb-8 px-3">Task<span class="text-blue-400">Flow</span></h1>
 
           <p class="px-3 mb-2 text-xs uppercase tracking-wider text-slate-500">Menú principal</p>
-          <nav class="space-y-1">
+          <nav class="space-y-1" data-action="click->sidebar#close">
             <%= nav_link "Dashboard", root_path %>
             <%= nav_link "Tareas", tasks_path %>
           </nav>
 
           <% if sidebar_categories.any? %>
             <p class="px-3 mt-8 mb-2 text-xs uppercase tracking-wider text-slate-500">Categorías</p>
-            <nav class="space-y-1">
+            <nav class="space-y-1" data-action="click->sidebar#close">
               <% dots = %w[bg-yellow-400 bg-green-400 bg-red-400 bg-blue-400 bg-purple-400 bg-pink-400] %>
               <% sidebar_categories.each_with_index do |category, i| %>
                 <%= link_to tasks_path(category: category), class: "flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-white/5" do %>
@@ -52,8 +67,15 @@
           </div>
         </aside>
 
-        <main class="flex-1 min-w-0 p-3">
-          <div class="bg-slate-50 rounded-3xl min-h-[calc(100vh-1.5rem)] p-6 lg:p-8">
+        <main class="min-h-screen p-3">
+          <%# Barra superior con el botón del menú (todas las pantallas) %>
+          <div class="flex items-center gap-3 mb-3 px-2 text-white">
+            <button type="button" data-action="sidebar#open" aria-label="Abrir menú"
+                    class="p-2 -ml-2 text-2xl leading-none cursor-pointer hover:bg-white/10 rounded-lg">&#9776;</button>
+            <span class="text-lg font-bold">Task<span class="text-blue-400">Flow</span></span>
+          </div>
+
+          <div class="bg-slate-50 rounded-3xl min-h-[calc(100vh-5rem)] p-4 sm:p-6 lg:p-8">
             <% if notice %><p class="mb-4 rounded-lg bg-green-50 text-green-700 px-4 py-2 text-sm"><%= notice %></p><% end %>
             <% if alert %><p class="mb-4 rounded-lg bg-red-50 text-red-700 px-4 py-2 text-sm"><%= alert %></p><% end %>
             <%= yield %>
