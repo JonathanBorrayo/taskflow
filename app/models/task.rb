@@ -10,11 +10,11 @@ class Task < ApplicationRecord
   before_save :sync_progress_with_status
 
   def self.priority_options
-    priorities.keys.map { |key| [I18n.t("tasks.priorities.#{key}"), key] }
+    priorities.keys.map { |key| [ I18n.t("tasks.priorities.#{key}"), key ] }
   end
 
   def self.status_options
-    statuses.keys.map { |key| [I18n.t("tasks.statuses.#{key}"), key] }
+    statuses.keys.map { |key| [ I18n.t("tasks.statuses.#{key}"), key ] }
   end
 
   def priority_label

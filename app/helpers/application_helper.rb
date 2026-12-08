@@ -7,6 +7,6 @@ module ApplicationHelper
 
   def sidebar_categories
     return [] unless user_signed_in?
-    current_user.tasks.where.not(category: [nil, ""]).distinct.order(:category).pluck(:category).first(6)
+    current_user.tasks.where.not(category: [ nil, "" ]).distinct.order(:category).pluck(:category).first(6)
   end
 end
