@@ -1,0 +1,144 @@
+<div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold">Dashboard</h1>
+    <p class="text-sm text-gray-500">Sigue tus tareas y tu progreso de un vistazo</p>
+  </div>
+  <%= link_to "+ Nueva tarea", new_task_path, class: "bg-black text-white text-sm px-4 py-2 rounded-xl hover:bg-gray-800" %>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-[2fr_3fr] gap-4">
+
+  <%# ---------- Columna izquierda ---------- %>
+  <div class="flex flex-col gap-4 min-w-0">
+
+    <section class="bg-white rounded-2xl border border-gray-100 p-5">
+      <h2 class="font-semibold mb-4">Resumen</h2>
+
+      <div class="grid grid-cols-3 border border-gray-100 rounded-xl py-3">
+        <div class="px-4">
+          <p class="text-xl font-semibold"><%= @total %></p>
+          <p class="text-xs text-gray-500">Tareas</p>
+        </div>
+        <div class="px-4 border-x border-gray-100">
+          <p class="text-xl font-semibold"><%= @avg_progress %>%</p>
+          <p class="text-xs text-gray-500">Progreso medio</p>
+        </div>
+        <div class="px-4">
+          <p class="text-xl font-semibold"><%= @overdue %></p>
+          <p class="text-xs text-gray-500">Vencidas</p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex gap-4">
+        <div class="flex-1 min-w-0 border-l-2 border-blue-700 pl-2">
+          <p class="text-2xl font-semibold"><%= @completed %></p>
+          <p class="text-xs text-gray-500">Completadas</p>
+          <div class="mt-4 h-20 flex gap-1 overflow-hidden">
+            <% [@completed, 30].min.times do %>
+              <span class="w-0.5 h-full shrink-0 bg-blue-700"></span>
+            <% end %>
+          </div>
+        </div>
+        <div class="flex-1 min-w-0 border-l-2 border-teal-500 pl-2">
+          <p class="text-2xl font-semibold"><%= @pending %></p>
+          <p class="text-xs text-gray-500">Pendientes</p>
+          <div class="mt-4 h-20 flex gap-1 overflow-hidden">
+            <% [@pending, 30].min.times do %>
+              <span class="w-0.5 h-full shrink-0 bg-teal-500"></span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-5 rounded-lg bg-blue-50 text-blue-700 text-xs px-3 py-2">
+        <% if @total.zero? %>
+          Crea tu primera tarea para ver tu progreso.
+        <% else %>
+          ¡Buen trabajo! Has completado el <%= @completion_rate %>% de tus tareas.
+        <% end %>
+      </p>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-gray-100 p-5">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-semibold">Próximas tareas</h2>
+        <%= link_to "Ver todas", tasks_path, class: "text-xs text-blue-600 hover:underline" %>
+      </div>
+
+      <% if @upcoming.empty? %>
+        <p class="text-sm text-gray-400 py-4">No tienes tareas pendientes.</p>
+      <% end %>
+
+      <% @upcoming.each do |task| %>
+        <%= link_to edit_task_path(task), class: "block py-3 border-t border-gray-100 first:border-t-0" do %>
+          <div class="flex justify-between gap-3 text-sm">
+            <span class="font-medium truncate"><%= task.title %></span>
+            <span class="text-gray-500"><%= task.progress.to_i %>%</span>
+          </div>
+          <div class="h-1.5 bg-gray-100 rounded-full mt-2">
+            <div class="h-1.5 rounded-full bg-gradient-to-r from-teal-400 to-blue-700" style="width: <%= task.progress.to_i %>%"></div>
+          </div>
+        <% end %>
+      <% end %>
+    </section>
+  </div>
+
+  <%# ---------- Columna derecha ---------- %>
+  <div class="flex flex-col gap-4 min-w-0">
+
+    <div class="bg-white rounded-2xl border border-gray-100 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+      <% [
+        ["≡", "bg-gray-100 text-gray-600", @total, "Total de tareas"],
+        ["✓", "bg-blue-100 text-blue-700", @completed, "Completadas"],
+        ["↻", "bg-teal-100 text-teal-600", @pending, "Pendientes"]
+      ].each do |icon, style, value, label| %>
+        <div class="flex items-center gap-3 p-4">
+          <span class="w-9 h-9 rounded-lg grid place-items-center <%= style %>"><%= icon %></span>
+          <div>
+            <p class="text-xl font-semibold leading-none"><%= value %></p>
+            <p class="text-xs text-gray-500 mt-1"><%= label %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <section class="bg-white rounded-2xl border border-gray-100 p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-semibold">Tendencia de tareas</h2>
+        <span class="text-sm border border-gray-200 rounded-lg px-3 py-1"><%= Date.current.year %></span>
+      </div>
+      <%= render "trends", monthly: @monthly %>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+      <h2 class="font-semibold p-5 pb-3">Actividad reciente</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 text-xs uppercase text-gray-400">
+            <tr>
+              <th class="text-left font-medium px-5 py-2">Usuario</th>
+              <th class="text-left font-medium px-3 py-2">Actividad</th>
+              <th class="text-left font-medium px-3 py-2">Tipo</th>
+              <th class="text-left font-medium px-3 py-2">Hora</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <% @recent.each do |task| %>
+              <tr>
+                <td class="px-5 py-3 font-medium whitespace-nowrap"><%= current_user.name.presence || "Tú" %></td>
+                <td class="px-3 py-3"><%= activity_text(task) %></td>
+                <td class="px-3 py-3 whitespace-nowrap">
+                  <span class="text-xs rounded-md bg-blue-50 text-blue-700 px-2 py-1"><%= task.category.presence || "Tarea" %></span>
+                </td>
+                <td class="px-3 py-3 text-gray-500 whitespace-nowrap">hace <%= time_ago_in_words(task.updated_at) %></td>
+              </tr>
+            <% end %>
+            <% if @recent.empty? %>
+              <tr><td colspan="4" class="px-5 py-6 text-gray-400">Aún no hay actividad.</td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

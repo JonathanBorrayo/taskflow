@@ -1,0 +1,32 @@
+<%
+  width, height = 700, 240
+  left, right, top, bottom = 30, 10, 15, 30
+  chart_h = height - top - bottom
+  max     = [(monthly.max / 4.0).ceil * 4, 4].max
+  step    = (width - left - right) / 11.0
+  months  = %w[Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic]
+
+  points = monthly.each_with_index.map do |count, i|
+    [(left + i * step).round(1), (top + chart_h - (count.to_f / max) * chart_h).round(1)]
+  end
+  line   = points.map { |x, y| "#{x},#{y}" }.join(" ")
+  base_y = top + chart_h
+%>
+
+<svg viewBox="0 0 <%= width %> <%= height %>" class="w-full h-auto" role="img" aria-label="Tareas creadas por mes">
+  <% 5.times do |i| %>
+    <% y = (base_y - (chart_h / 4.0) * i).round(1) %>
+    <line x1="<%= left %>" x2="<%= width - right %>" y1="<%= y %>" y2="<%= y %>" stroke="#e5e7eb" stroke-dasharray="4 4" />
+    <text x="<%= left - 8 %>" y="<%= y + 4 %>" text-anchor="end" font-size="11" fill="#9ca3af"><%= (max / 4 * i) %></text>
+  <% end %>
+
+  <polygon points="<%= line %> <%= points.last[0] %>,<%= base_y %> <%= points.first[0] %>,<%= base_y %>" fill="#eef2ff" />
+  <polyline points="<%= line %>" fill="none" stroke="#1d4ed8" stroke-width="2" />
+
+  <% points.each_with_index do |(x, y), i| %>
+    <circle cx="<%= x %>" cy="<%= y %>" r="4" fill="white" stroke="#1d4ed8" stroke-width="2">
+      <title><%= months[i] %>: <%= monthly[i] %> tareas</title>
+    </circle>
+    <text x="<%= x %>" y="<%= height - 8 %>" text-anchor="middle" font-size="11" fill="#9ca3af"><%= months[i] %></text>
+  <% end %>
+</svg>

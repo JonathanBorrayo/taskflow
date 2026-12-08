@@ -1,0 +1,46 @@
+<%= form_with model: task, class: "bg-white rounded-2xl p-6 shadow-sm space-y-4 max-w-xl" do |f| %>
+  <% if task.errors.any? %>
+    <div class="bg-red-50 text-red-700 rounded-lg p-3 text-sm">
+      <% task.errors.full_messages.each do |msg| %><p><%= msg %></p><% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "Título", class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :title, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :description, "Descripción", class: "block text-sm font-medium mb-1" %>
+    <%= f.text_area :description, rows: 3, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :category, "Categoría", class: "block text-sm font-medium mb-1" %>
+      <%= f.text_field :category, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :due_date, "Fecha", class: "block text-sm font-medium mb-1" %>
+      <%= f.date_field :due_date, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :priority, "Prioridad", class: "block text-sm font-medium mb-1" %>
+      <%= f.select :priority, Task.priorities.keys.map { |p| [p.capitalize, p] }, {}, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :status, "Estado", class: "block text-sm font-medium mb-1" %>
+      <%= f.select :status, Task.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :progress, "Progreso (0-100)", class: "block text-sm font-medium mb-1" %>
+    <%= f.number_field :progress, in: 0..100, class: "w-full rounded-xl border border-gray-200 px-3 py-2" %>
+  </div>
+
+  <div class="flex gap-3">
+    <%= f.submit "Guardar", class: "bg-blue-600 text-white px-5 py-2 rounded-xl cursor-pointer hover:bg-blue-700" %>
+    <%= link_to "Cancelar", tasks_path, class: "px-5 py-2 text-gray-500" %>
+  </div>
+<% end %>

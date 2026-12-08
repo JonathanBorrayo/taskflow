@@ -1,0 +1,10 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-semibold">Todas las tareas</h1>
+  <%= link_to "+ Nueva tarea", new_task_path, class: "bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700" %>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <%= render "column", title: "Por hacer", tasks: @todo %>
+  <%= render "column", title: "En progreso", tasks: @in_progress %>
+  <%= render "column", title: "Completadas", tasks: @completed %>
+</div>
