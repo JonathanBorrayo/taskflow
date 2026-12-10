@@ -1,0 +1,6 @@
+<%# locals: (user:, size: "w-7 h-7 text-xs", ring: false) %>
+<% colors = %w[bg-blue-600 bg-purple-600 bg-pink-600 bg-amber-500 bg-emerald-600 bg-sky-600] %>
+<span title="<%= user.display_name %>"
+      class="<%= size %> <%= colors[user.id % colors.size] %> <%= 'ring-2 ring-white' if ring %> shrink-0 rounded-full text-white grid place-items-center font-semibold">
+  <%= user.initial %>
+</span>

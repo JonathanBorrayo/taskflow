@@ -2,6 +2,9 @@ es:
   activerecord:
     models:
       task: "Tarea"
+      comment: "Registro"
+      invitation: "Invitación"
+      task_membership: "Colaborador"
     attributes:
       task:
         title: "Título"
@@ -11,6 +14,12 @@ es:
         priority: "Prioridad"
         status: "Estado"
         progress: "Progreso"
+      comment:
+        body: "Registro"
+      invitation:
+        email: "Correo"
+      task_membership:
+        user_id: "Usuario"
       user:
         name: "Nombre"
         email: "Correo electrónico"
@@ -31,3 +40,13 @@ es:
     completed: "Completaste «%{title}»"
     moved: "Moviste «%{title}»"
     deleted: "Eliminaste «%{title}»"
+    commented: "Registraste avances en «%{title}»"
+    shared: "Compartiste «%{title}»"
+    others:
+      created: "%{actor} creó «%{title}»"
+      updated: "%{actor} actualizó «%{title}»"
+      completed: "%{actor} completó «%{title}»"
+      moved: "%{actor} movió «%{title}»"
+      deleted: "%{actor} eliminó «%{title}»"
+      commented: "%{actor} registró avances en «%{title}»"
+      shared: "%{actor} compartió «%{title}»"

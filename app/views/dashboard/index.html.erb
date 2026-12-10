@@ -127,8 +127,8 @@
           <tbody class="divide-y divide-gray-100">
             <% @recent.each do |activity| %>
               <tr>
-                <td class="px-5 py-3 font-medium whitespace-nowrap"><%= current_user.name.presence || "Tú" %></td>
-                <td class="px-3 py-3"><%= activity.description %></td>
+                <td class="px-5 py-3 font-medium whitespace-nowrap"><%= activity.user == current_user ? "Tú" : activity.user.display_name %></td>
+                <td class="px-3 py-3"><%= activity.description(current_user) %></td>
                 <td class="px-3 py-3 whitespace-nowrap">
                   <span class="text-xs rounded-md bg-blue-50 text-blue-700 px-2 py-1"><%= activity.task_category.presence || "Tarea" %></span>
                 </td>

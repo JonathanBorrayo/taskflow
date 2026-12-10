@@ -1,13 +1,5 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
   user: one
-  action: MyString
-  task_title: MyString
-  task_category: MyString
-
-two:
-  user: two
-  action: MyString
-  task_title: MyString
-  task_category: MyString
+  action: created
+  task_title: Diseño
+  task_category: Trabajo

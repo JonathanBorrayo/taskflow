@@ -1,0 +1,8 @@
+<p>Hola,</p>
+<p><strong><%= @inviter.display_name %></strong> te invitó a colaborar en la tarea <strong>«<%= @task.title %>»</strong> en TaskFlow.</p>
+<% if @registered %>
+  <p><%= link_to "Abrir la tarea", @url %></p>
+<% else %>
+  <p>Crea tu cuenta con este mismo correo y la tarea aparecerá en tu tablero:</p>
+  <p><%= link_to "Crear mi cuenta", @url %></p>
+<% end %>

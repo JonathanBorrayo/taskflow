@@ -4,6 +4,8 @@
     "normal" => "bg-blue-50 text-blue-600",
     "low"    => "bg-green-50 text-green-600"
   }
+  owner = task.owned_by?(current_user)
+  participants = [ task.user, *task.collaborators ]
 %>
 
 <article class="bg-white rounded-2xl p-4 shadow-sm min-w-0 cursor-grab active:cursor-grabbing"
@@ -12,19 +14,26 @@
          data-move-url="<%= move_task_path(task) %>"
          data-action="dragstart->kanban#dragStart dragend->kanban#dragEnd">
   <div class="flex items-start justify-between gap-2">
-    <% if task.category.present? %>
-      <span class="inline-block text-xs border border-gray-300 text-gray-500 rounded-full px-2 py-0.5">
-        <%= task.category %>
-      </span>
-    <% else %>
-      <span></span>
-    <% end %>
+    <div class="flex flex-wrap gap-1">
+      <% if task.category.present? %>
+        <span class="inline-block text-xs border border-gray-300 text-gray-500 rounded-full px-2 py-0.5">
+          <%= task.category %>
+        </span>
+      <% end %>
+      <% unless owner %>
+        <span class="inline-block text-xs bg-purple-50 text-purple-600 rounded-full px-2 py-0.5">
+          Compartida por <%= task.user.display_name %>
+        </span>
+      <% end %>
+    </div>
 
     <%= link_to "Editar", edit_task_path(task),
-          class: "text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg px-2.5 py-1" %>
+          class: "shrink-0 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg px-2.5 py-1" %>
   </div>
 
-  <h3 class="mt-2 font-semibold break-words"><%= task.title %></h3>
+  <h3 class="mt-2 font-semibold break-words">
+    <%= link_to task.title, task_path(task), class: "hover:text-blue-600" %>
+  </h3>
 
   <% if task.description.present? %>
     <p class="text-sm text-gray-500 break-words"><%= truncate(task.description, length: 80) %></p>
@@ -58,9 +67,24 @@
             class: "text-green-600 hover:underline cursor-pointer" %>
     <% end %>
 
-    <%= button_to "Eliminar", task_path(task),
-          method: :delete,
-          form: { data: { turbo_confirm: "¿Eliminar esta tarea?" } },
-          class: "text-red-500 hover:underline cursor-pointer" %>
+    <%= link_to "Bitácora", task_path(task, anchor: "bitacora"), class: "text-gray-600 hover:underline" %>
+
+    <% if owner %>
+      <%= button_to "Eliminar", task_path(task),
+            method: :delete,
+            form: { data: { turbo_confirm: "¿Eliminar esta tarea?" } },
+            class: "text-red-500 hover:underline cursor-pointer" %>
+    <% end %>
+
+    <% if participants.size > 1 %>
+      <div class="ml-auto flex -space-x-2">
+        <% participants.first(4).each do |person| %>
+          <%= render "avatar", user: person, size: "w-6 h-6 text-[10px]", ring: true %>
+        <% end %>
+        <% if participants.size > 4 %>
+          <span class="w-6 h-6 rounded-full bg-gray-200 text-gray-600 text-[10px] grid place-items-center ring-2 ring-white">+<%= participants.size - 4 %></span>
+        <% end %>
+      </div>
+    <% end %>
   </div>
 </article>

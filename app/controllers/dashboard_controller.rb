@@ -1,6 +1,6 @@
 class DashboardController < ApplicationController
   def index
-    tasks = current_user.tasks
+    tasks = current_user.accessible_tasks
 
     @total           = tasks.count
     @completed       = tasks.completed.count
@@ -12,7 +12,7 @@ class DashboardController < ApplicationController
     @upcoming = tasks.where.not(status: :completed)
                      .order(Arel.sql("due_date ASC NULLS LAST"))
                      .limit(4)
-    @recent = current_user.activities.recent.limit(5)
+    @recent = Activity.visible_to(current_user).includes(:user).recent.limit(5)
 
     created  = tasks.where(created_at: Time.current.all_year).pluck(:created_at).map(&:month).tally
     @monthly = (1..12).map { |m| created.fetch(m, 0) }

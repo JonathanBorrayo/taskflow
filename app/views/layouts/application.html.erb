@@ -36,6 +36,7 @@
           <nav class="space-y-1" data-action="click->sidebar#close">
             <%= nav_link "Dashboard", root_path %>
             <%= nav_link "Tareas", tasks_path %>
+            <%= nav_link "Compartidas conmigo", tasks_path(scope: "shared") %>
           </nav>
 
           <% if sidebar_categories.any? %>

@@ -1,0 +1,5 @@
+Hola,
+
+<%= @inviter.display_name %> te invitó a colaborar en la tarea «<%= @task.title %>» en TaskFlow.
+
+<% if @registered %>Abre la tarea: <%= @url %><% else %>Crea tu cuenta con este mismo correo y la tarea aparecerá en tu tablero: <%= @url %><% end %>
